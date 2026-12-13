@@ -95,7 +95,15 @@ header {
 .t1 { font-size: clamp(1.25rem, 2.5vw, 2.5rem); font-weight: 700; }
 .t2 { font-size: clamp(2.25rem, 5vw, 5rem); line-height: 1.05; }
 .t3 { font-size: clamp(1rem, 1.6vw, 1.56rem); font-weight: 700; color: #535353; }
-.preto { background: #000; }
+.preto { position: relative; isolation: isolate; }
+.preto::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 -1.5rem;
+    background: #000;
+    clip-path: polygon(clamp(3rem, 8vw, 9rem) 0, 100% 0, 100% 100%, 0 100%);
+}
 .levi img { width: min(100%, 33rem); height: auto; border-radius: 50% 50% 45% 45%; }
 .icons, .footer-icons { gap: clamp(0.65rem, 2vw, 1.5rem); }
 .quadradinho {
@@ -244,7 +252,14 @@ textarea { min-height: 7rem; resize: vertical; }
     #menu-toggle, #mobile-menu:not([hidden]) { display: block; }
     .hero { grid-template-columns: 1fr; }
     .esquerda { justify-content: center; justify-items: center; text-align: center; }
-    .preto { padding-block: clamp(1rem, 5vw, 2rem); }
+    .preto {
+        --diagonal: clamp(1.5rem, 7vw, 3.5rem);
+        padding-block: calc(var(--diagonal) + 1.25rem) 1.25rem;
+    }
+    .preto::before {
+        inset: 0;
+        clip-path: polygon(0 var(--diagonal), 100% 0, 100% 100%, 0 100%);
+    }
     .levi img { width: min(64vw, 22rem); }
     .item, .mapa-enviar { grid-template-columns: minmax(0, 1fr); }
 }
