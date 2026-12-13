@@ -431,6 +431,7 @@ header {
     .levi img { width: min(64vw, 22rem); }
     .item, .mapa-enviar { grid-template-columns: minmax(0, 1fr); }
     .contact textarea { resize: none; }
+    .botao-enviar { justify-self: stretch; }
     .mapa iframe { height: clamp(12rem, 55vw, 17rem); }
 }
 
