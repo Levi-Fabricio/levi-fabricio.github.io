@@ -14,10 +14,12 @@
     --header-height: 5rem;
     font-family: Inter, system-ui, sans-serif;
     scroll-behavior: smooth;
+    scrollbar-width: none;
     scroll-padding-top: calc(var(--header-height) + 1rem);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+html::-webkit-scrollbar { display: none; }
 body { margin: 0; color: #050505; background: var(--paper); }
 p, h1, h2 { margin: 0; }
 img { display: block; max-width: 100%; }
@@ -336,26 +338,64 @@ header {
 .mapa-enviar {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(1.5rem, 4vw, 4rem);
-    max-width: 72rem;
-    margin: clamp(1.5rem, 4vw, 4rem) auto 0;
+    gap: clamp(1rem, 3vw, 2rem);
+    max-width: 64rem;
+    margin: clamp(1.5rem, 4vw, 3rem) auto 0;
 }
-form { display: grid; gap: 1rem; }
-form label { display: block; margin-bottom: 0.35rem; }
-input, textarea {
+.contact form, .mapa {
+    min-width: 0;
+    border: 1px solid #0002;
+    border-radius: 1rem;
+    background: #f8f8f8;
+    box-shadow: 0 8px 24px #0001;
+}
+.contact form {
+    display: grid;
+    align-content: start;
+    gap: 0.875rem;
+    padding: clamp(1rem, 2.5vw, 1.75rem);
+}
+.contact label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+.contact input, .contact textarea {
+    display: block;
     width: 100%;
     min-width: 0;
     min-height: 2.75rem;
-    padding: 0.65rem;
-    border: 0;
-    border-bottom: 3px solid #000;
-    border-left: 3px solid #000;
-    background: #c4c4c4;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #aaa;
+    border-radius: 0.55rem;
+    background: #fff;
+    font-size: 1rem;
 }
-textarea { min-height: 7rem; resize: vertical; }
+.contact textarea { min-height: 6rem; resize: vertical; }
 .botao-enviar { justify-self: start; }
-.i-frame { height: 100%; min-height: 17rem; border: solid #000; border-width: 0 0 4px 4px; }
-.i-frame iframe { display: block; width: 100%; height: 100%; min-height: inherit; }
+.mapa {
+    display: grid;
+    grid-template-rows: minmax(12rem, 1fr) auto;
+    overflow: hidden;
+}
+.mapa iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 12rem;
+    border: 0;
+    background: #e4e4e4;
+    pointer-events: none;
+}
+.mapa-link {
+    justify-self: center;
+    margin: 0.5rem;
+    border-color: transparent;
+    color: #1d1d1d;
+    background: transparent;
+}
+.mapa-link:hover { border-color: #1d1d1d; }
 .footer {
     display: grid;
     justify-items: center;
@@ -390,6 +430,8 @@ textarea { min-height: 7rem; resize: vertical; }
     }
     .levi img { width: min(64vw, 22rem); }
     .item, .mapa-enviar { grid-template-columns: minmax(0, 1fr); }
+    .contact textarea { resize: none; }
+    .mapa iframe { height: clamp(12rem, 55vw, 17rem); }
 }
 
 @media (max-width: 45rem) {

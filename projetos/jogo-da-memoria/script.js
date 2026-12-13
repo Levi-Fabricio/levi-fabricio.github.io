@@ -9,7 +9,7 @@ const imagens = [
   'comida-doces-2.webp.webp',
 ];
 
-const assetsPath = './Assets/';
+const assetsPath = './assets/';
 let board = document.getElementById('gameBoard');
 let flippedCards = [];
 let lockBoard = false;
