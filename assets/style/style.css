@@ -205,7 +205,7 @@ header {
     gap: clamp(1.25rem, 4vw, 3rem);
 }
 .container2 { margin-top: var(--section-space); }
-.moldura1, .moldura2, .grade-portfolio, .grade-contact {
+.moldura1, .moldura2, .grade-contact {
     max-width: 100%;
     padding: 0.65em 0.8em;
     border: clamp(3px, 0.45vw, 8px) solid currentColor;
@@ -257,7 +257,17 @@ header {
     place-items: center;
     min-height: clamp(9rem, min(18vw, 30svh), 17rem);
     padding: 1rem var(--edge);
-    background: linear-gradient(#0006, #0006), url("../img/guts-looking-at-the-moon.png") center / cover;
+    background:
+        linear-gradient(90deg, #0006, #0004 55%, transparent 85%),
+        #000 url("../img/guts-looking-at-the-moon.png") center 38% / cover no-repeat;
+}
+.grade-portfolio {
+    max-width: 100%;
+    padding: 0.6em clamp(1rem, 3vw, 2rem);
+    border: 2px solid #ededed;
+    background: #0006;
+    color: white;
+    text-align: center;
 }
 .container-portfolio { padding: clamp(1.5rem, 4vw, 3rem) var(--edge) 0; text-align: center; }
 .barrinha { width: min(100%, 13rem); height: 1px; margin: 0.75rem auto 0; background: #eee; }
@@ -449,6 +459,10 @@ header {
         max-width: 23rem;
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+}
+
+@media (max-width: 32rem) {
+    .head-portfolio { background-position: center, center 9%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
