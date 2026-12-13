@@ -1,4 +1,4 @@
-document.querySelectorAll('.hero .icons .icon, .logo-lf a, .footer a').forEach(link => {
+document.querySelectorAll('.hero .icons .icon, .logo-lf a, .controle-animado').forEach(link => {
   link.addEventListener('pointerdown', event => {
     if (event.pointerType !== 'mouse' && event.isPrimary) link.classList.add('is-pressed');
   });
@@ -7,13 +7,16 @@ document.querySelectorAll('.hero .icons .icon, .logo-lf a, .footer a').forEach(l
   });
 });
 
-const rodape = document.querySelector('.footer');
-const observarRodape = new IntersectionObserver(([entrada], observador) => {
-  if (!entrada.isIntersecting) return;
-  rodape.classList.add('is-visible');
-  observador.disconnect();
+const observarControles = new IntersectionObserver((entradas, observador) => {
+  entradas.forEach(entrada => {
+    if (!entrada.isIntersecting) return;
+    entrada.target.classList.add('is-visible');
+    observador.unobserve(entrada.target);
+  });
 }, { threshold: 0.25 });
-observarRodape.observe(rodape);
+document.querySelectorAll('.footer, .carrossel-controles, .botao-enviar').forEach(controle => {
+  observarControles.observe(controle);
+});
 
 const projetos = [...document.querySelectorAll('.imagens .item')];
 const reduzirMovimento = matchMedia('(prefers-reduced-motion: reduce)');
