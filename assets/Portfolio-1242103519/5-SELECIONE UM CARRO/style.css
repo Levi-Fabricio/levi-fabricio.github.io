@@ -115,3 +115,15 @@ footer{
     padding: 20px;
 }
 
+html, body { height: auto; min-height: 100svh; overflow: visible; }
+body { display: grid; align-content: start; gap: clamp(1rem, 6vh, 4rem); padding: 1rem; box-sizing: border-box; }
+.container { position: relative; inset: auto; transform: none; width: min(100%, 34rem); box-sizing: border-box; margin-inline: auto; height: 140px; }
+.track { width: auto; height: auto; inset: 20px; background-position: center; }
+#white { left: calc(50% - 45px); }
+#red { right: calc(50% - 45px); }
+audio { display: none; }
+footer { position: static; padding: 0; }
+nav { flex-wrap: wrap; gap: 0.5rem; }
+nav button { margin: 0; min-width: 44px; min-height: 44px; }
+nav .btn { height: auto; width: auto; padding: 0.5rem 0.75rem; background: #eee; color: #111; touch-action: manipulation; }
+.btn_circle_1, .btn_circle_2 { border-color: #777; }

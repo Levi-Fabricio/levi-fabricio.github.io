@@ -1,3 +1,11 @@
+const listas = [...document.querySelectorAll(".task-list")];
+
+function moverTarefa(task, list) {
+    list.querySelector(".task-container").appendChild(task);
+    task.style.backgroundColor = list.dataset.color;
+    task.querySelector("select").value = list.id;
+}
+
 function addTask() {
     const taskInput = document.getElementById("taskInput")
     const taskText = taskInput.value.trim()
@@ -10,12 +18,17 @@ function addTask() {
         task.addEventListener("dragstart", dragStart)
         task.addEventListener("dragend", dragEnd)
 
-        const initialList = document.querySelector("#taskList1")
-        const color = initialList.getAttribute("data-color")
-        task.style.backgroundColor = color
-
-
-        initialList.querySelector(".task-container").appendChild(task)
+        const destino = document.createElement("select");
+        destino.setAttribute("aria-label", "Mover tarefa: " + taskText);
+        listas.forEach(list => {
+            destino.add(new Option(list.querySelector(".list-header").textContent, list.id));
+        });
+        destino.addEventListener("change", () => {
+            moverTarefa(task, document.getElementById(destino.value));
+            destino.focus();
+        });
+        task.appendChild(destino);
+        moverTarefa(task, listas[0]);
         taskInput.value = ""
     }
 }
@@ -29,21 +42,17 @@ function dragEnd(event) {
     event.target.classList.remove("dragging")
 }
 
-document.querySelectorAll(".task-list").forEach(list => {
+listas.forEach(list => {
     list.addEventListener("dragover", event => {
         event.preventDefault()
     });
 
     list.addEventListener("drop", event => {
         event.preventDefault()
-        const draggedText = event.dataTransfer.getData("text")
         const task = document.querySelector(".dragging")
 
         if (task) {
-            const container = list.querySelector(".task-container")
-            container.appendChild(task)
-            const color = list.getAttribute("data-color")
-            task.style.backgroundColor = color
+            moverTarefa(task, list);
         }
     });
 });

@@ -74,3 +74,9 @@ transform: scale(1.09);
   padding: 5px;
   border-radius: 10px;
 }
+
+body { min-height: 100svh; height: auto; box-sizing: border-box; }
+h1 { width: fit-content; max-width: 100%; height: auto; margin: 0 auto 1.25rem; padding: 0.25em 0.5em; box-sizing: border-box; font-size: clamp(1.5rem, 6vw, 2.8rem); color: #17658e; }
+.game-board { width: min(100%, 27rem); margin-inline: auto; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.35rem, 2vw, 0.625rem); }
+.card { width: 100%; height: auto; aspect-ratio: 1; }
+.card img { box-sizing: border-box; }

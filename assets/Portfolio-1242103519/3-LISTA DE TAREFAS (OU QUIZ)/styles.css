@@ -61,3 +61,7 @@ button:hover {
     font-weight: bold;
     margin-top: 10px;
 }
+
+body { min-height: 100svh; height: auto; overflow: visible; padding: 1rem; box-sizing: border-box; }
+.container { box-sizing: border-box; min-width: 0; box-shadow: 0 1rem 2rem #50454566; }
+button { min-height: 2.75rem; max-width: 100%; }

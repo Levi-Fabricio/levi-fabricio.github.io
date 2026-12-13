@@ -99,23 +99,22 @@
         location.reload();
     });
 
-    acelerar.addEventListener('mousedown', function(){
-        speedUp(selectCar);
-        this.intervalo = setInterval(function() {speedUp(selectCar);}, 50);
-    });
+    function configurarControle(button, ajustarVelocidade) {
+        let repeticao;
+        button.addEventListener('pointerdown', event => {
+            if (!event.isPrimary || event.button !== 0) return;
+            button.setPointerCapture(event.pointerId);
+            ajustarVelocidade(selectCar);
+            repeticao = setInterval(() => ajustarVelocidade(selectCar), 50);
+        });
+        button.addEventListener('lostpointercapture', () => clearInterval(repeticao));
+        button.addEventListener('click', event => {
+            if (event.detail === 0) ajustarVelocidade(selectCar);
+        });
+    }
 
-    desacelerar.addEventListener('mousedown', function(){
-        slowDown(selectCar);
-        this.intervalo = setInterval(function() {slowDown(selectCar);}, 50);
-    });
-
-    acelerar.addEventListener('mouseup', function() {
-        clearInterval(this.intervalo);
-    });
-
-    desacelerar.addEventListener('mouseup', function() {
-        clearInterval(this.intervalo);
-    });
+    configurarControle(acelerar, speedUp);
+    configurarControle(desacelerar, slowDown);
 
     btnWhite.addEventListener('click', function(){
         selectWhite();

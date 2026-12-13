@@ -10,3 +10,7 @@ body {
 .container {
     cursor: pointer;
 }
+
+body { min-height: 100svh; height: auto; padding: 1rem; box-sizing: border-box; }
+.container { min-width: 0; }
+#lamp { display: block; max-width: 100%; height: auto; }

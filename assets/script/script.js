@@ -2,7 +2,7 @@
 const ctx = document.getElementById('graficoNiveis').getContext('2d');
 
 // Cria um gráfico de barras com Chart.js
-const grafico = new Chart(ctx, {
+if (typeof Chart !== 'undefined') new Chart(ctx, {
   type: 'bar', // Tipo do gráfico: barra
   data: {
     labels: ['HTML5', 'CSS3', 'JavaScript'], // Rótulos do eixo X
@@ -15,7 +15,8 @@ const grafico = new Chart(ctx, {
     }]
   },
   options: {
-    responsive: true, // Faz o gráfico se ajustar ao tamanho da tela
+    responsive: true,
+    maintainAspectRatio: false,
     plugins: {
       legend: {
         display: false // Oculta a legenda
@@ -51,62 +52,50 @@ const grafico = new Chart(ctx, {
   }
 });
 
-// ---------- SLIDESHOW DE IMAGENS ----------
-
-// Seleciona o container das imagens
 const imagens = document.querySelector('.imagens');
-let indice = 0; // Índice da imagem atual
+const projetos = [...imagens.children];
+let indice = 0;
 
-// Função para ir para a imagem anterior
-function slideEsquerda() {
-  indice = (indice - 1 + imagens.children.length) % imagens.children.length;
-  imagens.style.transform = `translateX(-${indice * 100}%)`;
+function exibirProjeto(proximoIndice) {
+  indice = (proximoIndice + projetos.length) % projetos.length;
+  imagens.style.transform = 'translateX(-' + (indice * 100) + '%)';
+  projetos.forEach((projeto, i) => { projeto.inert = i !== indice; });
 }
 
-// Função para ir para a próxima imagem
-function slideDireita() {
-  indice = (indice + 1) % imagens.children.length;
-  imagens.style.transform = `translateX(-${indice * 100}%)`;
-}
+function slideEsquerda() { exibirProjeto(indice - 1); }
+function slideDireita() { exibirProjeto(indice + 1); }
+exibirProjeto(0);
 
-// ---------- MENU MOBILE RESPONSIVO ----------
-
-// Seleciona os elementos do menu
 const menuToggle = document.getElementById('menu-toggle');
 const mobileMenu = document.getElementById('mobile-menu');
-const closeMenu = document.getElementById('close-menu');
 
-// Abre o menu mobile
-menuToggle.addEventListener('click', () => {
-  mobileMenu.style.display = 'flex';
-});
-
-// Fecha o menu mobile
-closeMenu.addEventListener('click', () => {
-  mobileMenu.style.display = 'none';
-});
-
-// ---------- AVISO DE RESOLUÇÃO DE TELA ----------
-
-// Função que verifica a largura da tela
-function verificarResolucao() {
-  const overlay = document.getElementById('resolucao-overlay');
-
-  if (window.innerWidth > 1920) {
-    overlay.style.display = 'flex'; // Exibe o aviso se a resolução for muito grande
-  } else {
-    overlay.style.display = 'none'; // Esconde o aviso em resoluções comuns
-  }
+function alternarMenu(aberto) {
+  mobileMenu.hidden = !aberto;
+  menuToggle.setAttribute('aria-expanded', String(aberto));
 }
 
-// Verifica a resolução ao redimensionar ou carregar a página
-window.addEventListener('resize', verificarResolucao);
-window.addEventListener('load', verificarResolucao);
+menuToggle.addEventListener('click', () => alternarMenu(mobileMenu.hidden));
+mobileMenu.addEventListener('click', (event) => {
+  const link = event.target.closest('a');
+  if (link) {
+    const secao = document.getElementById(link.hash.slice(1));
+    secao.setAttribute('tabindex', '-1');
+    secao.focus({ preventScroll: true });
+    alternarMenu(false);
+  }
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !mobileMenu.hidden) {
+    alternarMenu(false);
+    menuToggle.focus();
+  }
+});
+matchMedia('(max-width: 50rem)').addEventListener('change', () => alternarMenu(false));
 
 // ---------- FORMULÁRIO DE CONTATO ----------
 
-// Captura o botão de envio do formulário
-document.querySelector('.botao-enviar').addEventListener('click', function (event) {
+// Valida o formulário no envio
+document.querySelector('form').addEventListener('submit', function (event) {
   event.preventDefault(); // Impede o envio padrão do formulário
 
   // Pega os valores dos campos e remove espaços extras
