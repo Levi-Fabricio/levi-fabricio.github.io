@@ -147,14 +147,34 @@ header {
     text-align: center;
 }
 .habilidades {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: center;
-    gap: clamp(0.75rem, 5vw, 5rem);
-    width: min(100%, 42rem);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    --espaco-tecnologias: clamp(0.75rem, 2.5vw, 2rem);
+    gap: var(--espaco-tecnologias);
+    width: min(100%, 56rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
-.habilidades img { width: 100%; max-height: 9rem; object-fit: contain; }
-.grafico { position: relative; width: min(100%, 65rem); height: clamp(14rem, 35vw, 27rem); }
+.habilidades li {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 0.7rem;
+    flex: 0 0 clamp(5rem, 15vw, 8.5rem);
+    padding-block: 0.75rem;
+    font-size: clamp(0.875rem, 1.5vw, 1.125rem);
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+.habilidades img {
+    width: clamp(2.75rem, 6vw, 4.5rem);
+    height: clamp(2.75rem, 6vw, 4.5rem);
+    object-fit: contain;
+}
 
 .portfolio { background: #1a1a1a; color: #eee; }
 .head-portfolio {
@@ -301,6 +321,11 @@ textarea { min-height: 7rem; resize: vertical; }
     }
     .levi img { width: min(64vw, 22rem); }
     .item, .mapa-enviar { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 34rem) {
+    .habilidades { max-width: 23rem; }
+    .habilidades li { flex-basis: calc((100% - 2 * var(--espaco-tecnologias)) / 3); }
 }
 
 @media (prefers-reduced-motion: reduce) {
