@@ -1,11 +1,19 @@
-document.querySelectorAll('.hero .icons .icon').forEach(icone => {
-  icone.addEventListener('pointerdown', event => {
-    if (event.pointerType !== 'mouse' && event.isPrimary) icone.classList.add('is-pressed');
+document.querySelectorAll('.hero .icons .icon, .logo-lf a, .footer a').forEach(link => {
+  link.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' && event.isPrimary) link.classList.add('is-pressed');
   });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(evento => {
-    icone.addEventListener(evento, () => icone.classList.remove('is-pressed'));
+    link.addEventListener(evento, () => link.classList.remove('is-pressed'));
   });
 });
+
+const rodape = document.querySelector('.footer');
+const observarRodape = new IntersectionObserver(([entrada], observador) => {
+  if (!entrada.isIntersecting) return;
+  rodape.classList.add('is-visible');
+  observador.disconnect();
+}, { threshold: 0.25 });
+observarRodape.observe(rodape);
 
 const projetos = [...document.querySelectorAll('.imagens .item')];
 const reduzirMovimento = matchMedia('(prefers-reduced-motion: reduce)');
