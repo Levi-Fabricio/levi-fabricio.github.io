@@ -1,0 +1,76 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background-image: url("Assets/Sweet\ Background\ game\ 2D\ -\ Game\ Art\ Partners.jfif");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  margin: 0;
+  padding: 20px;
+  height: 100%;
+}
+h1 {
+  margin-bottom: 20px;
+  background-color: white;
+  width: 25%;
+  height: 25%;
+  margin-left: 37%;
+  font-size: 45px;
+  border-radius: 25px;
+  color: lightblue;
+  
+}
+h1 :hover {
+transform: scale(1.09);
+  
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(4, 100px);
+  grid-gap: 10px;
+  justify-content: center;
+}
+
+.card {
+  width: 100px;
+  height: 100px;
+  background-color: #3498db;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+  border-radius: 10px;
+}
+
+.card.flipped img {
+  display: block;
+}
+
+.card.flipped {
+  background-color: transparent;
+}
+
+.card.matched {
+  background-color: #95a5a6;
+  cursor: default;
+}
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: none;
+  background-color: white;
+  padding: 5px;
+  border-radius: 10px;
+}
