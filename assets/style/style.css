@@ -10,8 +10,9 @@
     --paper: #d7d7d7;
     --ink: #1d1d1d;
     --edge: clamp(1rem, 4vw, 4rem);
-    --section-space: clamp(3rem, 7vw, 7rem);
-    --header-height: 5rem;
+    --site-width: 120rem;
+    --section-space: clamp(2.75rem, 5vw, 5.5rem);
+    --header-height: clamp(3.5rem, 7.5svh, 4rem);
     font-family: Inter, system-ui, sans-serif;
     scroll-behavior: smooth;
     scrollbar-width: none;
@@ -20,7 +21,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html::-webkit-scrollbar { display: none; }
-body { margin: 0; color: #050505; background: var(--paper); }
+body { margin: 0; color: #050505; background: #171717; }
+main { max-width: var(--site-width); margin-inline: auto; }
 p, h1, h2 { margin: 0; }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
@@ -33,7 +35,7 @@ header {
     top: 0;
     z-index: 10;
     min-height: var(--header-height);
-    padding-inline: var(--edge);
+    padding-inline: max(var(--edge), calc((100% - var(--site-width)) / 2 + var(--edge)));
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -42,7 +44,7 @@ header {
     background: #000;
 }
 
-.LF { width: 5rem; height: 5rem; object-fit: contain; }
+.LF { width: var(--header-height); height: var(--header-height); object-fit: contain; }
 .header-icons, .icons, .footer-icons { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
 .nome-button {
     display: inline-flex;
@@ -57,6 +59,7 @@ header {
     font-weight: 700;
     text-align: center;
 }
+.header-icons .nome-button { padding: 0.45rem 0.85rem; font-size: 0.95rem; }
 .nome-button:hover, .nome-button:focus-visible { color: #000; background: white; }
 
 #menu-toggle, #mobile-menu { display: none; }
@@ -81,6 +84,7 @@ header {
 #mobile-menu a:hover { background: var(--ink); }
 
 .hero {
+    --hero-padding: clamp(2rem, 6svh, 4.25rem);
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: stretch;
@@ -90,7 +94,7 @@ header {
     display: grid;
     place-content: center;
     min-width: 0;
-    padding: clamp(2rem, 7vw, 8rem) var(--edge);
+    padding: var(--hero-padding) var(--edge);
 }
 .esquerda { justify-content: end; gap: clamp(1.5rem, 4vw, 4rem); }
 .texto { display: grid; gap: 0.5rem; }
@@ -106,7 +110,13 @@ header {
     background: #000;
     clip-path: polygon(clamp(3rem, 8vw, 9rem) 0, 100% 0, 100% 100%, 0 100%);
 }
-.levi img { width: min(100%, 33rem); height: auto; border-radius: 50% 50% 45% 45%; }
+.levi img {
+    width: auto;
+    max-width: min(100%, 29rem);
+    height: auto;
+    max-height: clamp(12rem, calc(100svh - var(--header-height) - 2 * var(--hero-padding)), 38rem);
+    border-radius: 50% 50% 45% 45%;
+}
 .icons, .footer-icons { gap: clamp(0.65rem, 2vw, 1.5rem); }
 .quadradinho {
     display: grid;
@@ -121,7 +131,7 @@ header {
 
 .icons .icon, .logo-lf a, .footer-icons .icon { border-radius: 0.625rem; }
 .icons .icon, .logo-lf a, .controle-animado { touch-action: manipulation; }
-.logo-lf a { display: inline-flex; }
+.logo-lf a { display: flex; }
 .icons .quadradinho {
     border-radius: inherit;
     border: 1px solid #0000001f;
@@ -245,14 +255,14 @@ header {
 .head-portfolio {
     display: grid;
     place-items: center;
-    min-height: clamp(9rem, 22vw, 21rem);
+    min-height: clamp(9rem, min(18vw, 30svh), 17rem);
     padding: 1rem var(--edge);
     background: linear-gradient(#0006, #0006), url("../img/guts-looking-at-the-moon.png") center / cover;
 }
 .container-portfolio { padding: clamp(1.5rem, 4vw, 3rem) var(--edge) 0; text-align: center; }
 .barrinha { width: min(100%, 13rem); height: 1px; margin: 0.75rem auto 0; background: #eee; }
 .main-portfolio { padding-top: clamp(1.5rem, 3vw, 3rem); }
-.carrossel { max-width: 90rem; margin-inline: auto; }
+.carrossel { max-width: 78rem; margin-inline: auto; }
 .carrossel-conteudo {
     position: relative;
     overflow: hidden;
@@ -414,11 +424,10 @@ header {
 }
 
 @media (max-width: 50rem) {
-    :root { --header-height: 4rem; }
-    .LF { width: 4rem; height: 4rem; }
+    :root { --header-height: 3.5rem; }
     .header-icons { display: none; }
     #menu-toggle, #mobile-menu:not([hidden]) { display: block; }
-    .hero { grid-template-columns: 1fr; }
+    .hero { --hero-padding: clamp(2rem, 7vw, 3.5rem); grid-template-columns: 1fr; }
     .esquerda { justify-content: center; justify-items: center; text-align: center; }
     .preto {
         --diagonal: clamp(1.5rem, 7vw, 3.5rem);
@@ -428,7 +437,7 @@ header {
         inset: 0;
         clip-path: polygon(0 var(--diagonal), 100% 0, 100% 100%, 0 100%);
     }
-    .levi img { width: min(64vw, 22rem); }
+    .levi img { width: min(64vw, 22rem); max-height: none; }
     .item, .mapa-enviar { grid-template-columns: minmax(0, 1fr); }
     .contact textarea { resize: none; }
     .botao-enviar { justify-self: stretch; }
