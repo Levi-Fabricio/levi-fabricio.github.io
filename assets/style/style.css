@@ -116,7 +116,53 @@ header {
 }
 .ficons { width: 62%; height: 62%; fill: #000; }
 .icon { display: inline-flex; }
-.icon:hover { transform: translateY(-0.2rem); }
+.footer-icons .icon:hover { transform: translateY(-0.2rem); }
+
+.icons .icon { border-radius: 0.625rem; touch-action: manipulation; }
+.icons .quadradinho {
+    border-radius: inherit;
+    border: 1px solid #0000001f;
+    box-shadow: 0 3px 5px #0003;
+}
+.icons .icon:focus-visible .quadradinho, .icons .icon:is(:active, .is-pressed) .quadradinho {
+    background: #fafafa;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .icons .icon:hover .quadradinho { background: #fafafa; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .icons .icon { animation: entrada-icone-social 440ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+    .icons .icon:nth-child(2) { animation-delay: 65ms; }
+    .icons .icon:nth-child(3) { animation-delay: 130ms; }
+    .icons .quadradinho {
+        transition: transform 230ms cubic-bezier(0.22, 1, 0.36, 1),
+            background-color 200ms ease, box-shadow 230ms ease;
+    }
+    .icons .ficons { transition: transform 230ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .icons .icon:focus-visible .quadradinho {
+        transform: translateY(-0.25rem);
+        box-shadow: 0 8px 13px #0003;
+    }
+    @media (hover: hover) and (pointer: fine) {
+        .icons .icon:hover .quadradinho {
+            transform: translateY(-0.25rem);
+            box-shadow: 0 8px 13px #0003;
+        }
+        .icons .icon:hover .ficons { transform: scale(1.08); }
+    }
+    .icons .icon:is(:active, .is-pressed) .quadradinho {
+        transform: scale(0.94);
+        box-shadow: 0 2px 3px #0003;
+    }
+    .icons .icon:is(:active, .is-pressed) .ficons { transform: none; }
+}
+
+@keyframes entrada-icone-social {
+    from { opacity: 0; transform: translateY(0.45rem); }
+    to { opacity: 1; transform: translateY(0); }
+}
 
 .background1 { min-height: clamp(3rem, 10vw, 10rem); background: var(--ink); }
 .sobre, .contact { background: linear-gradient(180deg, #fff, #d7d7d7); }

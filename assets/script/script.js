@@ -1,3 +1,12 @@
+document.querySelectorAll('.hero .icons .icon').forEach(icone => {
+  icone.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' && event.isPrimary) icone.classList.add('is-pressed');
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(evento => {
+    icone.addEventListener(evento, () => icone.classList.remove('is-pressed'));
+  });
+});
+
 const projetos = [...document.querySelectorAll('.imagens .item')];
 const reduzirMovimento = matchMedia('(prefers-reduced-motion: reduce)');
 let indice = 0;
