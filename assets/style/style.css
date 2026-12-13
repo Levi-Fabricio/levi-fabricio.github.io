@@ -174,9 +174,9 @@ header {
     border-radius: clamp(0.75rem, 3vw, 3rem);
     background: #000;
 }
-.imagens { display: flex; align-items: stretch; transition: transform 0.45s ease; }
+.imagens { display: grid; overflow: hidden; }
 .item {
-    flex: 0 0 100%;
+    grid-area: 1 / 1;
     min-width: 0;
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
@@ -184,6 +184,8 @@ header {
     gap: clamp(0.75rem, 2vw, 2rem);
     padding: clamp(0.75rem, 2vw, 2rem);
 }
+.item[inert] { visibility: hidden; }
+.item:not([inert]) { z-index: 1; }
 .descricao {
     text-align: center;
     font-size: clamp(1rem, 1.7vw, 1.25rem);
@@ -303,5 +305,4 @@ textarea { min-height: 7rem; resize: vertical; }
 
 @media (prefers-reduced-motion: reduce) {
     :root { scroll-behavior: auto; }
-    .imagens { transition: none; }
 }

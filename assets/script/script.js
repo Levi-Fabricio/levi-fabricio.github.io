@@ -52,19 +52,44 @@ if (typeof Chart !== 'undefined') new Chart(ctx, {
   }
 });
 
-const imagens = document.querySelector('.imagens');
-const projetos = [...imagens.children];
+const projetos = [...document.querySelectorAll('.imagens .item')];
+const reduzirMovimento = matchMedia('(prefers-reduced-motion: reduce)');
 let indice = 0;
+let animacoes = [];
 
-function exibirProjeto(proximoIndice) {
-  indice = (proximoIndice + projetos.length) % projetos.length;
-  imagens.style.transform = 'translateX(-' + (indice * 100) + '%)';
-  projetos.forEach((projeto, i) => { projeto.inert = i !== indice; });
+function cancelarAnimacoes() {
+  animacoes.forEach(animacao => animacao.cancel());
+  animacoes = [];
 }
 
-function slideEsquerda() { exibirProjeto(indice - 1); }
-function slideDireita() { exibirProjeto(indice + 1); }
-exibirProjeto(0);
+function trocarProjeto(direcao) {
+  const anterior = projetos[indice];
+  indice = (indice + direcao + projetos.length) % projetos.length;
+  const seguinte = projetos[indice];
+  const { opacity, transform } = getComputedStyle(anterior);
+  const inicioSaida = { opacity, transform, visibility: "visible" };
+
+  cancelarAnimacoes();
+  anterior.inert = true;
+  seguinte.inert = false;
+
+  if (reduzirMovimento.matches) return;
+
+  animacoes = [
+    anterior.animate([
+      inicioSaida,
+      { opacity: 0, transform: "translateX(" + (-12 * direcao) + "%)", visibility: "visible" }
+    ], { duration: 210, easing: "ease-out" }),
+    seguinte.animate([
+      { opacity: 0, transform: "translateX(" + (12 * direcao) + "%)" },
+      { opacity: 1, transform: "translateX(0)" }
+    ], { duration: 380, easing: "cubic-bezier(0.22, 1, 0.36, 1)" })
+  ];
+}
+
+function slideEsquerda() { trocarProjeto(-1); }
+function slideDireita() { trocarProjeto(1); }
+reduzirMovimento.addEventListener("change", cancelarAnimacoes);
 
 const menuToggle = document.getElementById('menu-toggle');
 const mobileMenu = document.getElementById('mobile-menu');
